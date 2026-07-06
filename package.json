@@ -1,0 +1,35 @@
+{
+  "name": "@agent/monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:all": "pnpm install",
+    "build:all": "pnpm --filter @agent/core build && pnpm --filter auth-service build && pnpm --filter knowledge-service build && pnpm --filter agent-service build && pnpm --filter computer-service build && pnpm --filter sync-service build",
+    "dev:auth": "pnpm --filter auth-service start:dev",
+    "dev:knowledge": "pnpm --filter knowledge-service start:dev",
+    "dev:agent": "pnpm --filter agent-service start:dev",
+    "dev:computer": "pnpm --filter computer-service start:dev",
+    "dev:sync": "pnpm --filter sync-service start:dev",
+    "start:all": "docker-compose up",
+    "migrate:all": "pnpm --filter @agent/core migrate:dev",
+    "lint": "pnpm --filter \"./*\" lint",
+    "test": "pnpm --filter \"./*\" test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "@typescript-eslint/eslint-plugin": "^7.10.0",
+    "@typescript-eslint/parser": "^7.10.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "prettier": "^3.2.5"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

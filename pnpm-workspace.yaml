@@ -1,0 +1,7 @@
+packages:
+  - 'packages/core'
+  - 'services/auth-service'
+  - 'services/knowledge-service'
+  - 'services/agent-service'
+  - 'services/computer-service'
+  - 'services/sync-service'
